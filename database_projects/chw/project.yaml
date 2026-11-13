@@ -1,0 +1,62 @@
+# Coastal Hazard Wheel (CHW) — DLLMForge database project.
+#
+# Non-secret project settings only. Secrets and environment-specific settings are in .env (see .env.example):
+# database URL, LLM provider/model and MCP transport. Relative paths are resolved against this file's folder.
+#
+#   python -m database_projects.chw.run_native "Which hazard types does the CHW assess?"
+#   python -m database_projects.chw.mcp_server
+
+name: chw                       # slug: MCP server name, resource URIs (chw://...), env prefix CHW_
+title: Coastal Hazard Wheel
+description: >-
+  You are an assistant for the Coastal Hazard Wheel (CHW) database, a coastal classification and
+  hazard-assessment framework. The database contains project datasets, lookup/classification tables and
+  classification outputs. Answer questions about coastal characteristics, CHW codes, hazard profiles and
+  classification results using only the data in the database.
+
+instructions_file: instructions.md            # how the AI answers, uses tools and presents results
+domain_knowledge_file: domain_knowledge.md    # CHW terminology and interpretation rules
+
+data_sources:
+  - name: chw                                 # SQL tool: execute_chw_sql
+    backend: postgresql                       # postgresql | sqlite
+    url_env: CHW_DATABASE_URL                 # name of the .env variable holding the read-only URL
+    description: Coastal Hazard Wheel PostgreSQL/PostGIS database
+    schemas: [chw, management, sids_product_ai, public]
+    tables:                                   # allowlist (only these are visible to the agent)
+      - chw.decision_wheel
+      - chw.coast_env_description
+      - management.hazards
+      - management.measures
+      - management.managementoptions
+      - sids_product_ai.cl500hazards_sids_5
+      - public.sids_dis
+      - public.sids
+    table_notes_file: table_notes.md
+    statement_timeout_ms: 15000
+    max_rows: 50
+
+queries:                                      # reusable .sql files, run via the run_saved_query tool
+  - name: management_for_code
+    file: queries/management_for_code.sql
+    description: Management measures suggested for one CHW code, listed per hazard.
+    parameters:
+      code: {type: str, description: "CHW code, for example TSR or PL-1"}
+  - name: country_hazard_summary
+    file: queries/country_hazard_summary.sql
+    description: SIDS coastline segments and length (km) per hazard level (1-4) for one country and one hazard.
+    parameters:
+      iso3: {type: str, description: "ISO country code from public.sids_dis, for example FJI"}
+      hazard: {type: str, description: "ecosystem_disruption, gradual_inundation, salt_water_intrusion, erosion or flooding"}
+
+documents:                                    # search_documents tool (keyword/BM25 search, in memory)
+  enabled: true
+  paths: [documents]                          # files or folders, relative to this file
+  exclude: [README.md]
+  chunk_size: 1000
+  chunk_overlap: 200
+  top_k: 5
+
+agent:                                        # native agent only (DatabaseAgent keyword arguments)
+  temperature: 0.1
+  max_tool_iterations: 8
