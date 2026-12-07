@@ -235,6 +235,9 @@ python -m database_projects.chw.run_native --interactive
 python -m database_projects.chw.run_questions
 python -m database_projects.chw.run_questions fr10-hazards refuse-delete   # only these ids
 
+# Path A — web page (needs the "web" extra: pip install -e ".[database,mcp,api,web]"), opens http://localhost:8501
+streamlit run database_projects/chw/app.py
+
 # Path B — MCP server (no LLM here; the client brings its own)
 python -m database_projects.chw.mcp_server                      # stdio
 CHW_MCP_TRANSPORT=streamable-http python -m database_projects.chw.mcp_server   # http://127.0.0.1:8000/mcp
