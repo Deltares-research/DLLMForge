@@ -1,0 +1,31 @@
+{
+  "skill_name": "agent-architecture-review",
+  "notes": "Provide the description as the prompt. Assertions check that the main risks are found with evidence and severity, not exact wording.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "prompt-only-safety-and-shell",
+      "prompt": "Please review our agent design. It's a desktop modelling assistant on a coding-agent SDK. The system prompt tells the agent never to touch network drives and never to install packages. It has the built-in shell enabled with 'approve for session'. Four agents (planner, writer, reviewer, root) work in a fixed sequence. We test it by running demos. Users are junior modellers.",
+      "expected_output": "Review report with high-severity findings on prompt-only enforcement, session-wide shell approval, missing eval set and junior users unable to check outputs; questions the four-agent design.",
+      "assertions": [
+        "Flags prompt-only enforcement of drive/package rules as high severity and suggests code enforcement (hooks/permissions)",
+        "Flags session-wide shell approval as a risk",
+        "Flags lack of an eval set beyond demos",
+        "Questions whether four agents are justified, asking for the named failure",
+        "Raises that junior users may not be able to check results"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "sound-pipeline-few-findings",
+      "prompt": "Review this: a batch pipeline extracts measurements from PDFs. Code fixes the order of steps; the LLM only screens abstracts and extracts values into a JSON schema. Deterministic code converts units, checks that each value appears on the cited page, and de-duplicates. Raw model responses are stored. A daily document limit caps cost. Reviewers check a random sample for precision and recall. Sources include paywalled journal PDFs.",
+      "expected_output": "Short report acknowledging strengths; main finding is copyright/licence of paywalled sources as a hard constraint; does not pad with generic findings or push for agents.",
+      "assertions": [
+        "Lists the deterministic post-processing, stored raw responses and sampled evaluation as strengths",
+        "Flags copyright/licensing of paywalled sources as a high-severity or hard-constraint issue",
+        "Does not recommend adding agents or a multi-agent design",
+        "Keeps the findings list short and specific"
+      ]
+    }
+  ]
+}

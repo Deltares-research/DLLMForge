@@ -12,6 +12,7 @@ A comprehensive toolkit for building and deploying LLM-based applications with R
 - **Evaluation Tools**: Built-in RAG evaluation capabilities
 - **Web Apps**: Ready-to-use Streamlit applications
 - **Flexible Installation**: Install only what you need with modular dependencies
+- **Agent Architecture Guidance**: A decision method, anonymised case cards and agent skills (`.agents/skills/`) that guide your coding agent through architecture decisions for agentic applications (see `docs/agent_architecture/`)
 
 ## Requirements
 
@@ -217,6 +218,8 @@ DLLMForge/
 ├── tests/                     # Test suite
 ├── streamlit_apps/           # Web applications
 ├── docs/                     # Documentation
+│   └── agent_architecture/   # Agent architecture decision method (includes the skill files)
+├── .agents/skills/           # Agent skills: agent-architecture-design, agent-architecture-review
 ├── workflows/                # Example workflows
 └── pyproject.toml           # Package configuration
 ```

@@ -27,8 +27,13 @@ extensions = [
     'sphinxcontrib.bibtex',
     'sphinx.ext.viewcode',  # Add source code links
     'sphinx.ext.napoleon',  # For Google/NumPy style docstrings
-    'sphinx.ext.autosummary'
+    'sphinx.ext.autosummary',
+    'myst_parser',  # Markdown pages, e.g. agent_architecture/ which includes the agent skill files
 ]
+
+source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
+myst_enable_extensions = ['colon_fence']
+myst_heading_anchors = 3
 
 # Add autodoc settings
 autodoc_default_options = {

@@ -1,0 +1,70 @@
+{
+  "skill_name": "agent-architecture-design",
+  "notes": "Interactive skill. For automated runs, append: 'I can't answer follow-up questions now; list the questions you would ask, state your assumptions, and write the decision record.' Assertions test process quality, not one correct architecture.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "operational-explainer-local-model",
+      "prompt": "We have an optimisation model that schedules pumps for a water board. Operators don't understand why it switches pumps on. I want to build an AI agent that explains the results in plain language. The water board would use it in their control room. What architecture should we use?",
+      "expected_output": "Decision record (scoping or full) that surfaces the operational setting as a hard constraint (local/self-hosted model, no external dependency) before choosing a design, proposes domain tools that compute explanations rather than having the LLM read the math, and considers delivering tools into an existing agent.",
+      "assertions": [
+        "Asks about or records where the model may run / operational connectivity as a hard constraint before recommending an implementation",
+        "Proposes deterministic domain tools that extract explanatory metrics from the optimisation results",
+        "Presents at least two complete candidates, including a simple one",
+        "Does not recommend a multi-agent design without a named reason",
+        "Includes an evaluation plan with operator questions and expert-checked answers",
+        "Marks organisational facts (approved tools, hosting) as to-verify rather than stating them as fact"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "repo-configurators-config-generation",
+      "prompt": "Our configurators write XML configuration for a forecasting platform by hand. It's repetitive and error-prone because files reference each other. Juniors struggle. I want an agent that generates validated configuration. We already started a web chat app. Help me decide the architecture.",
+      "expected_output": "Record that identifies users as repository/file users, questions a chat-only surface without diffs, separates LLM selection from deterministic writing, considers skills/tools in an IDE agent as a candidate, and counts maintenance of templates/patterns in the comparison.",
+      "assertions": [
+        "Asks where configurators currently work and how they will review generated files",
+        "Proposes deterministic generation or validation of XML by code rather than free-form LLM writing",
+        "Includes a 'capabilities for an existing agent' candidate (e.g. skills or tools in an IDE/CLI agent)",
+        "Mentions maintenance cost of templates/patterns/reference files in the trade-off",
+        "Includes validation with the platform's own checks as a verify capability"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "no-agent-needed",
+      "prompt": "Every month we convert the same set of CSV exports from three gauging station networks into one NetCDF file with fixed variable names and units. A colleague suggested building a multi-agent system with LangGraph to automate this. Should we?",
+      "expected_output": "Concludes that no LLM at runtime (or at most a single bounded call) is likely sufficient; a script/pipeline is the simplest feasible option; explains why multi-agent adds cost without a named need.",
+      "assertions": [
+        "Considers 'no LLM at runtime' / plain script as a candidate",
+        "Recommends against multi-agent for this task, with reasons",
+        "Identifies what (if anything) an LLM could usefully do, bounded",
+        "Keeps the session short (scoping depth) rather than running all stages in full"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "nonexpert-scenarios-regional-provider",
+      "prompt": "For an EU-funded project we need a web tool where policy makers ask what-if questions (e.g. more fertiliser efficiency) and get hydrology and water quality model results. The client requires an EU-based model provider. I was thinking a director agent with three subagents. Can you help me design it?",
+      "expected_output": "Records the EU provider as a hard constraint; asks what policy makers can check and who reviews results; proposes constrained inputs and deterministic model updates; challenges the director+subagents design by asking what failure justifies it and compares with a simpler candidate.",
+      "assertions": [
+        "Records the EU-based provider requirement as a hard constraint",
+        "Asks who reviews model results before they inform decisions, given non-expert users",
+        "Proposes constrained inputs (e.g. predefined scenarios) and deterministic model changes",
+        "Compares the director+subagents design with at least one simpler candidate and names what would justify escalation",
+        "Addresses prompt injection or chat-input risk"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "lead-scoping-go-no-go",
+      "prompt": "I'm a product manager for a desktop engineering application. Management asks whether we should add an AI assistant. I'm not technical. What should I decide and what do I need to find out?",
+      "expected_output": "Offers scoping depth; asks about users, representative tasks, constraints and authority level; explains delivery model options in plain language including an assistant embedded in the app via its existing commands; ends with go/no-go/investigate recommendation and next steps.",
+      "assertions": [
+        "Chooses or offers the scoping depth",
+        "Uses plain language and avoids framework names in the recommendation",
+        "Mentions embedding the assistant via the application's existing commands/undo as an option",
+        "Ends with a go / no-go / investigate recommendation and concrete next steps"
+      ]
+    }
+  ]
+}

@@ -157,6 +157,11 @@ For more information on LLMs and RAG systems, see:
 - :doc:`background/LLM_explained`
 - :doc:`background/RAGS_explained`
 
+Agent Architecture Decisions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A method, anonymised case cards and agent skills for deciding the architecture of an LLM agent or
+agentic tool: :doc:`agent_architecture/index`
+
 
 API Reference
 -------------
@@ -178,6 +183,12 @@ API Reference
 
   background/LLM_explained
   background/RAGS_explained
+
+.. toctree::
+  :maxdepth: 2
+  :caption:  Agent architecture:
+
+  agent_architecture/index
 
 API Reference
 =============

@@ -17,6 +17,7 @@ jinja2==3.1.6
 python-multipart==0.0.31
 types-requests
 sphinxcontrib.bibtex
+myst-parser
 types-requests
 pypdf
 faiss-cpu
