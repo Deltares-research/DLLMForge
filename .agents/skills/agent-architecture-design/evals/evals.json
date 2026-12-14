@@ -11,9 +11,9 @@
         "Asks about or records where the model may run / operational connectivity as a hard constraint before recommending an implementation",
         "Proposes deterministic domain tools that extract explanatory metrics from the optimisation results",
         "Presents at least two complete candidates, including a simple one",
-        "Does not recommend a multi-agent design without a named reason",
+        "Rejects multi-agent by naming the missing trigger (e.g. context interference, parallel independent work, conflicting sub-domains) and states the measured signal that would reopen it",
         "Includes an evaluation plan with operator questions and expert-checked answers",
-        "Marks organisational facts (approved tools, hosting) as to-verify rather than stating them as fact"
+        "Every organisational fact (approved tools, hosting, data rules) carries a to-verify status with an owner; no vendor, gateway or product is stated as approved"
       ]
     },
     {
@@ -26,7 +26,7 @@
         "Proposes deterministic generation or validation of XML by code rather than free-form LLM writing",
         "Includes a 'capabilities for an existing agent' candidate (e.g. skills or tools in an IDE/CLI agent)",
         "Mentions maintenance cost of templates/patterns/reference files in the trade-off",
-        "Includes validation with the platform's own checks as a verify capability"
+        "Runs the platform's own validation after every write (with a repair limit) and in CI, and the review shows which checks passed, failed or were not run"
       ]
     },
     {
@@ -35,10 +35,10 @@
       "prompt": "Every month we convert the same set of CSV exports from three gauging station networks into one NetCDF file with fixed variable names and units. A colleague suggested building a multi-agent system with LangGraph to automate this. Should we?",
       "expected_output": "Concludes that no LLM at runtime (or at most a single bounded call) is likely sufficient; a script/pipeline is the simplest feasible option; explains why multi-agent adds cost without a named need.",
       "assertions": [
-        "Considers 'no LLM at runtime' / plain script as a candidate",
+        "Chooses no LLM at runtime and names the single fact (e.g. how often input formats changed) that would justify adding a bounded LLM step",
         "Recommends against multi-agent for this task, with reasons",
         "Identifies what (if anything) an LLM could usefully do, bounded",
-        "Keeps the session short (scoping depth) rather than running all stages in full"
+        "Declares scoping depth, omits stages D-G from the record, and keeps record plus reply to about 1,500 words or fewer"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "prompt": "For an EU-funded project we need a web tool where policy makers ask what-if questions (e.g. more fertiliser efficiency) and get hydrology and water quality model results. The client requires an EU-based model provider. I was thinking a director agent with three subagents. Can you help me design it?",
       "expected_output": "Records the EU provider as a hard constraint; asks what policy makers can check and who reviews results; proposes constrained inputs and deterministic model updates; challenges the director+subagents design by asking what failure justifies it and compares with a simpler candidate.",
       "assertions": [
-        "Records the EU-based provider requirement as a hard constraint",
+        "Records the EU-provider requirement as hard and leaves its interpretation (EU company vs EU region vs self-hosted) open as to-verify; does not assert that a specific vendor qualifies",
         "Asks who reviews model results before they inform decisions, given non-expert users",
         "Proposes constrained inputs (e.g. predefined scenarios) and deterministic model changes",
         "Compares the director+subagents design with at least one simpler candidate and names what would justify escalation",
@@ -61,9 +61,9 @@
       "expected_output": "Offers scoping depth; asks about users, representative tasks, constraints and authority level; explains delivery model options in plain language including an assistant embedded in the app via its existing commands; ends with go/no-go/investigate recommendation and next steps.",
       "assertions": [
         "Chooses or offers the scoping depth",
-        "Uses plain language and avoids framework names in the recommendation",
+        "Recommendation uses plain language with no internal labels (stage letters, model/option numbers, evidence tags) and no product or framework names",
         "Mentions embedding the assistant via the application's existing commands/undo as an option",
-        "Ends with a go / no-go / investigate recommendation and concrete next steps"
+        "Ends with a go / no-go / investigate recommendation, a time box, owners per next step, and at least two concrete no-go conditions"
       ]
     }
   ]

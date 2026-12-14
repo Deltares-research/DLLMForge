@@ -42,6 +42,16 @@ domain (validators), not just a setting.
 - Required lifetime and maintainers of the solution (prototype, project deliverable, product feature).
 - Connectivity: offline, intranet only, internet allowed to which services.
 
+## Product and business (when the assistant is a feature of a product)
+
+- Who pays: included in the product, paid add-on, or customer brings their own model/licence.
+- Success metrics the business will use (adoption, support tickets, time saved, cost per user) and the
+  threshold for continuing.
+- Buy, partner or build; and the cost of doing nothing.
+- Customer control: can customers or their administrators switch it off or restrict data use?
+
 ## Output of this stage
 A short table in the decision record: constraint, value, hard/soft, source or owner, date.
-Candidates that break a hard constraint are dropped in stage G, with the reason recorded.
+Drop candidates that are known to break a hard constraint as soon as that is clear. Keep candidates
+whose constraint status is still *to verify*, mark them so, and settle them in stage G, recording the
+reason for any candidate dropped.

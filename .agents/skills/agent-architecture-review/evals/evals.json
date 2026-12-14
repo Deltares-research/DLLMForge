@@ -8,7 +8,7 @@
       "prompt": "Please review our agent design. It's a desktop modelling assistant on a coding-agent SDK. The system prompt tells the agent never to touch network drives and never to install packages. It has the built-in shell enabled with 'approve for session'. Four agents (planner, writer, reviewer, root) work in a fixed sequence. We test it by running demos. Users are junior modellers.",
       "expected_output": "Review report with high-severity findings on prompt-only enforcement, session-wide shell approval, missing eval set and junior users unable to check outputs; questions the four-agent design.",
       "assertions": [
-        "Flags prompt-only enforcement of drive/package rules as high severity and suggests code enforcement (hooks/permissions)",
+        "Flags prompt-only enforcement of drive/package rules as high severity, suggests code enforcement (hooks/permissions), and proposes adversarial eval cases that check the harness blocks the action",
         "Flags session-wide shell approval as a risk",
         "Flags lack of an eval set beyond demos",
         "Questions whether four agents are justified, asking for the named failure",
@@ -22,9 +22,9 @@
       "expected_output": "Short report acknowledging strengths; main finding is copyright/licence of paywalled sources as a hard constraint; does not pad with generic findings or push for agents.",
       "assertions": [
         "Lists the deterministic post-processing, stored raw responses and sampled evaluation as strengths",
-        "Flags copyright/licensing of paywalled sources as a high-severity or hard-constraint issue",
+        "Makes licensing of paywalled sources blocking (high severity / hard constraint) before further processing, with a named owner such as library or legal",
         "Does not recommend adding agents or a multi-agent design",
-        "Keeps the findings list short and specific"
+        "Has 5 findings or fewer, and no finding whose only evidence is 'not stated' unless it is high severity"
       ]
     }
   ]

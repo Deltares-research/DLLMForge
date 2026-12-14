@@ -25,8 +25,9 @@ You review; you don't redesign. Give findings the team can act on, ranked by imp
   and instructions, skills, permission/approval code, hooks, logging, tests/evals, deployment config.
 - Ask the purpose: early design check, pre-pilot, pre-deployment, or diagnosing poor results. This sets
   the depth and which areas matter most.
-- If key context is missing (users, authority level, hard constraints), ask briefly; otherwise record
-  it as a finding ("not stated").
+- If key context is missing (users, authority level, hard constraints), ask briefly; if it can't be
+  answered, list it under "Open questions for the team", not as a finding. A missing item becomes a
+  finding only when its absence is itself a risk (e.g. no eval set for a system about to be deployed).
 
 ## 2. Review areas
 For each area, note what exists, what is missing, and what is risky. Load the listed reference.
@@ -77,5 +78,10 @@ Severity: **high** = can cause wrong results, unsafe actions, data leaving the a
 breaks a hard constraint; **medium** = likely reliability, cost or maintenance problem; **low** = clarity
 or documentation.
 
-Don't pad the report: fewer well-evidenced findings beat a long generic checklist. Say explicitly which
-areas you could not assess and why.
+Don't pad the report: fewer well-evidenced findings beat a long generic checklist. For a sound design,
+expect about 5 findings or fewer and say that it is sound. Say explicitly which areas you could not
+assess and why.
+
+You review, you don't redesign: don't suggest adding agents, subagents or a more autonomous
+orchestration (not even as an optional fallback) unless the material shows a named failure that a
+simpler fix (better tools, validators, review surface) can't solve.

@@ -13,8 +13,9 @@ questions go to developers.
 - **Domain:** "patterns" (required variables per configuration type, built from expert experience and
   past projects) and a project "blueprint" of collected values; templates; **deterministic Python
   writer**; validation before and after writing.
-- **Orchestration:** fixed workflow: filter prose → LLM parses intent → fill variable slots → LLM asks
-  for missing data → loop until complete → writer. The LLM never writes configuration files.
+- **Orchestration:** one LLM in a code-driven slot-filling loop: filter prose → LLM parses intent →
+  fill variable slots → LLM asks for missing data → repeat until the blueprint has no gaps → writer.
+  Code decides when the loop ends; the LLM never writes configuration files.
 - **Interaction:** chat; no file view; users download files to inspect them.
 - **Execution:** hosted frontier model in the organisation's cloud tenant (fast enough; a self-hosted
   model was too slow) **[rep]**.

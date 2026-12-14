@@ -8,7 +8,7 @@ the smallest thing we can ship that makes the users' tasks better, within the co
 | Model | What you ship | Fits when | Watch out for |
 |---|---|---|---|
 | **1. No LLM at runtime** | Better software: scripts, CLI, templates, validators, GUI | The task is well defined and deterministic code can do it; LLMs may still help *build* it | Teams adding an LLM because it is available, not because the task needs it |
-| **2. Fixed workflow with bounded LLM calls** | A pipeline or app; code fixes the order, the LLM makes narrow decisions with schema-checked output | Repeatable tasks at volume (extraction, classification, slot-filling), cost and reproducibility matter | Rigid when inputs vary a lot; needs good handling of failed items |
+| **2. Fixed workflow with bounded LLM calls** | A pipeline or app; code fixes the order, the LLM makes narrow decisions with schema-checked output | Repeatable tasks at volume (extraction, classification, slot-filling), cost and reproducibility matter. Also question answering over documents (retrieve, then answer with citations; often called RAG) | Rigid when inputs vary a lot; needs good handling of failed items. For document Q&A: retrieval quality and source versions, not the model, usually limit answers |
 | **3. Capabilities for an existing agent** | Skills, MCP server/tools, instructions, reference scripts, used inside an agent users already have (IDE assistant, CLI agent, chat) | Users already work in a supported agent tool; tasks are open-ended but domain-specific | You don't control the agent loop, model, UI or logging; capabilities must be robust to different hosts |
 | **4. Agent embedded in an existing application** | An assistant panel in your product that calls the application's own commands | The product already has a command/undo layer and users work in its GUI | Keeping tools in sync with the application; long-running operations in a chat turn |
 | **5. Agent product / custom application** | Your own UI + agent runtime (harness or framework) + domain services | Users are not developers, need a guided domain UX, or work must run hosted/long-running/multi-user | You own UI, auth, hosting, security, operations and maintenance |
@@ -33,8 +33,8 @@ Building capabilities first is often the cheapest way to learn whether a product
   fastest route to a usable prototype, but evaluation and logging depend on the host. *(reported)*
 - A chat-only custom web app with no file view made users download outputs to check them; the team is
   reconsidering skills in an IDE. *(reported)*
-- A batch extraction task used a fixed pipeline and rejected a free-running agent on cost; the agent
-  stays an option only for items the pipeline fails on. *(reported)*
+- A batch extraction task used a fixed pipeline and rejected a free-running agent on cost. Failed items
+  go to human review; an agent for them is only considered if that queue shows a need. *(reported)*
 
 ## Output of this stage
 Chosen delivery model(s) with reasons, and the models rejected and why. For a scoping session, also a

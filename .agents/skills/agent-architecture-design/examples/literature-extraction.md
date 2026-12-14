@@ -20,8 +20,9 @@ digitisation is far too expensive.
 - **Interaction:** batch; reviewers check samples against the PDF.
 
 ## What happened
-- A free-running agent harness was considered and rejected on cost; it may be used for documents the
-  pipeline fails on **[rep]**.
+- A free-running agent harness was considered and rejected on cost. The team kept it as a possible
+  option for documents the pipeline fails on, but only if the failed items turn out to need it; a
+  review queue is the default **[rep]**.
 - Main risks: runaway cost, copyright of sources, trust in accuracy **[rep]**.
 - Evaluation by sampled human checks reporting precision/recall **[rep]**.
 

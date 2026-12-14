@@ -22,7 +22,8 @@ teams learned to ask, in a useful order, and making trade-offs explicit.
    what "useful outcome plus evidence" means. A fixed workflow, a single LLM call, or no LLM at runtime
    are valid outcomes.
 2. **Hard constraints first.** Approved tools, where models may run, client data rules and authority to
-   act often decide more than technical fit. Don't develop candidates that violate them.
+   act often decide more than technical fit. Don't develop candidates known to violate them; carry
+   candidates whose constraint status is still to verify, marked as such.
 3. **The perspectives are coupled.** Domain capabilities, interaction, orchestration, and execution &
    governance constrain each other: a required review changes the UI, the change artifact and the
    execution boundary. Always describe *complete* candidates.
@@ -64,8 +65,10 @@ so. Load a reference only when you reach its stage.
 | F. Evaluation plan | Acceptance criteria; eval set (representative, ambiguous, failure, domain-trap cases); who judges domain correctness | `references/evaluation.md` |
 | G. Decision | Drop candidates that break hard constraints; choose the lowest-TCO candidate likely to meet the criteria; record rejected alternatives, assumptions, risks, owner, revisit triggers | `references/implementations.md` only if a stack must be named |
 
-Scoping ends after C with: recommendation, delivery model, deciding constraints, open questions, and who
-should run the full design.
+Scoping ends after C with: recommendation, delivery model, deciding constraints, the main assets someone
+would have to maintain (skills, templates, tool wrappers, reference scripts, validators) with a likely
+owner, open questions, and who should run the full design. Keep a scoping record short (about 1,200
+words): fill sections A–C only and leave D–G out rather than writing placeholders.
 
 ### 3. Loop after prototyping
 When the user returns with prototype or evaluation results that miss the criteria, diagnose *which
@@ -89,8 +92,12 @@ constraint found ..."). Never copy a case's architecture as the answer.
 - Treating skills, MCP or human-in-the-loop as architectures; they are mechanisms within one.
 - Treating a prompt instruction as a safety control.
 - Stating tool features or approval status as fact without a date and a "recheck" note.
-- Long questionnaires. Prefer short rounds and draft answers the user can correct.
+- Long questionnaires. Prefer short rounds and draft answers the user can correct. If the user can't
+  answer now, put at most 5 deciding questions (the ones whose answer would change the recommendation)
+  in the chat reply and the rest in the record's open questions.
+- Internal labels such as "model 2" or "option 4". Name delivery models and stages in words
+  ("fixed workflow with bounded LLM calls"), so the record is readable without the references.
 
 ## Output
-The decision record. At the end, summarise in chat: chosen candidate, the 2–3 deciding factors, top
-risks, what to prototype and evaluate first, and the revisit triggers.
+The decision record. At the end, summarise in chat (about 250 words): chosen candidate, the 2–3
+deciding factors, top risks, what to prototype and evaluate first, and the revisit triggers.
