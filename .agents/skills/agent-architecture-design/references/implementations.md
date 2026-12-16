@@ -1,4 +1,4 @@
-# Implementation options (stage G, appendix)
+# Implementation options (runtime choice in stages C/E; stage G)
 
 **Last reviewed: December 2026.** Named products are examples, not a verified feature matrix. Before
 naming a product in a decision, check its current documentation, your organisation's approval status,
@@ -10,7 +10,7 @@ Choose the implementation **after** the task, constraints, delivery model and bo
 |---|---|---|---|
 | Plain code + model API | Bounded calls, simple explicit workflows | Tool execution, state, retries, logging | Provider SDKs, thin internal wrappers |
 | Workflow / graph framework | Explicit branching, task state, checkpoints, interrupts, recovery | Graph design, testing, hosting | LangGraph, Google ADK, internal runtimes |
-| Agent harness / SDK | Open-ended tool work; packaged loop, context management, permissions, hooks | Domain tools, hooks, UI, deployment | GitHub Copilot SDK, Claude Agent SDK, OpenAI Agents SDK, Deep Agents |
+| Agent harness / SDK | Open-ended tool work; packaged loop, context management, permissions, hooks | Domain tools, hooks, UI, deployment | GitHub Copilot SDK, Claude Agent SDK, OpenAI Agents SDK / Codex SDK, LangChain Deep Agents, Mistral Vibe |
 | Existing agent product + extensions | Users already work there; fastest adoption | Skills, tools/MCP servers, instructions; little control over loop, model, logs | IDE/CLI coding agents with skills and MCP support |
 | Custom application + shared domain services | Guided domain UX, multiple clients, hosted long-running work | Auth, task services, UI, deployment, operations | Web/desktop app over a harness or framework |
 

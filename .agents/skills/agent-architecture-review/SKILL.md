@@ -39,7 +39,7 @@ For each area, note what exists, what is missing, and what is risky. Load the li
 | Delivery model | Is an agent needed? Were simpler models (no LLM, fixed workflow, capabilities for an existing agent) considered? | `delivery-models.md` |
 | Domain capabilities | Know/inspect/act/verify covered? Typed tools with explicit side effects? Deterministic generation where structure matters? Domain validation, not only software tests? Asset maintenance owned? | `domain-capabilities.md` |
 | Interaction and review | Review contract (change, evidence, checks passed/failed/not run)? Approval only where data changes? Undo? Long-running work handled? | `interaction.md` |
-| Orchestration | Each escalation (critic, subagents, router) justified by a named failure? Exit conditions, budgets, contracts between components? | `orchestration.md` |
+| Orchestration | Each escalation (critic, subagents, router, agent harness) justified by a named failure or an open-ended step? Steps that could be code or a plain LLM call given to an agent? A hand-built loop that rebuilds what a harness provides? Exit conditions, budgets, contracts between components? | `orchestration.md` |
 | Execution and governance | Permissions enforced in code? Disabled unnecessary host tools? Sandbox? Prompt-injection handling? Cost controls? Logging and provenance? Version pinning? Ownership split? | `execution-governance.md` |
 | Evaluation | Acceptance criteria? Eval set with ambiguous, failure and domain-trap cases? Who judges domain correctness? Evidence tagged observed / reported / assumed? | `evaluation.md` |
 

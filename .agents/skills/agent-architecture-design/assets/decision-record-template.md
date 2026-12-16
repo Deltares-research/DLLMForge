@@ -35,11 +35,26 @@ organisational fact still to confirm.
 | Task # | Max authority without human decision (advise / draft / apply / operate) | Who approves above that |
 |---|---|---|
 
+## Steps and freedom (confirmed by the user before options)
+
+| Task # | Step | All variants writable in advance? | Next step depends on result? | When it finds nothing / fails | New code at runtime? | Guarantee needed | Level (code / plain LLM / agent with tools / harness / human) | Confirmed |
+|---|---|---|---|---|---|---|---|---|
+
 ## C. Delivery model
-- **Chosen:** (no LLM at runtime / fixed workflow with bounded LLM calls / capabilities for an existing
-  agent / agent embedded in an app / agent product or custom app)
-- **Why:**
-- **Rejected and why:**
+*What we ship to users and whether it contains an agent at all (not which LLM).*
+
+**Options**
+
+| Option | What it is | Pros | Cons | Guarantees | Rough calls / cost / time | Maintenance |
+|---|---|---|---|---|---|---|
+| 1 (simplest) | | | | | | |
+| 2 | | | | | | |
+
+- **Recommended:** … — **would change if:** …
+- **User's choice:**
+- **Runtime** (if any step is agent/harness: harness SDK / framework / own loop / composed) and why:
+- **Rejected and why** (including ideas the user named that were not kept):
+- **Diagram(s):** `diagrams/<option>.drawio` — text flow: `… → … → …`
 - **Scoping recommendation:** go / no-go / investigate — and next step
 
 ## D. Domain capabilities
@@ -54,6 +69,8 @@ organisational fact still to confirm.
 ## E. Candidates
 
 ### Candidate 1: <name> (simplest feasible)
+- Diagram: `diagrams/<name>.drawio`
+- Stack (pattern · harness · framework/runtime · tools · model · surface):
 - Domain:
 - Interaction (surface, review contract, autonomy):
 - Orchestration (control flow, agent organisation, mechanisms):
@@ -75,6 +92,11 @@ organisational fact still to confirm.
 | Maintenance of domain assets | | | |
 | Main risk | | | |
 
+**Estimated comparison** (measure the same columns in the prototype; see `references/evaluation.md`)
+
+| Candidate | LLM calls | Tool calls / model runs | Tokens | Time (LLM / tools / other) | Cost per task | Quality (1–5) | Guarantees |
+|---|---|---|---|---|---|---|---|
+
 ## F. Evaluation plan
 - **Acceptance criteria:**
 - **Eval set** (representative / ambiguous / failure / domain traps):
@@ -82,7 +104,7 @@ organisational fact still to confirm.
 - **What is measured and how** (success, effort, invalid actions, cost, latency, recovery):
 
 ## G. Decision
-- **Chosen candidate:**
+- **Chosen candidate** (by the user):
 - **Deciding factors:**
 - **Assumptions to test first:**
 - **Top risks and mitigations:**

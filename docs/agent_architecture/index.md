@@ -38,15 +38,17 @@ They are usually:
 |---|---|
 | A. Work and users | Concrete tasks, users, where they work, what they can check, success + evidence |
 | B. Constraints and authority | Approved tools and models, data location, operational setting, budget; authority per task (advise / draft / apply / operate) |
-| C. Delivery model | No LLM at runtime · fixed workflow with bounded LLM calls · capabilities for an existing agent · agent in an existing app · agent product |
+| Steps and freedom | Per step: can it be written in advance, does the next step depend on the result, does it need new code at runtime? Level: code · plain LLM call · agent with tools · agent harness · human. The user confirms |
+| C. Delivery model | What we ship and whether it contains an agent at all: no LLM at runtime · fixed workflow with bounded LLM calls · capabilities for an existing agent · agent in an existing app · agent product. Runtime if needed: harness SDK, framework, own loop or composed |
 | D. Domain capabilities | know → inspect → act → verify per task; tools; maintained assets |
-| E. Candidates | 2–3 complete candidates, including the simplest feasible one |
+| E. Candidates | 2–3 complete candidates, including the simplest feasible one, each with a diagram and an estimate of calls, tokens, time, cost, quality and guarantees; the user chooses |
 | F. Evaluation plan | Acceptance criteria and an eval set with ambiguous, failure and domain-trap cases |
 | G. Decision | Drop candidates that break hard constraints; choose the lowest total cost of ownership that meets the criteria; record why |
 
 After prototyping, **diagnose which perspective failed** before changing anything. Missing evidence
 calls for better sources. Invalid output calls for validators. Users who can't check the work need a
-better review surface. Unsafe actions need enforcement. Add agents only for a named reason.
+better review surface. Unsafe actions need enforcement. Add agents, or an agent harness, only for a
+named reason.
 
 **Principles:**
 
@@ -63,8 +65,10 @@ better review surface. Unsafe actions need enforcement. Add agents only for a na
 - Read the reference pages below. They are the same files the skills load.
 - Install the skills (see {doc}`skills`) and ask your coding agent, for example: *"Help me decide the
   architecture for an assistant that ..."* or *"Review our agent architecture."*
-- The design skill writes `docs/architecture/agent-architecture-decision.md` in your repository. Review
-  it with colleagues like any other design document.
+- The design skill writes `docs/architecture/agent-architecture-decision.md` in your repository, with a
+  draw.io diagram per option in `docs/architecture/diagrams/`. Before proposing options it asks you to
+  confirm, step by step, how much freedom each step needs (code, plain LLM call, agent, agent harness or
+  human). Review the record with colleagues like any other design document.
 
 ```{toctree}
 :maxdepth: 1
@@ -76,6 +80,7 @@ domain_capabilities
 interaction
 orchestration
 orchestration_examples
+architecture_diagrams
 execution_governance
 evaluation
 implementations

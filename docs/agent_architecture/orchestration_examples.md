@@ -4,7 +4,12 @@ The public training repository
 [LLMs-Agentic-Workflows-in-Hydrology-Training](https://github.com/Deltares-research/LLMs-Agentic-Workflows-in-Hydrology-Training/tree/main/exercises/03_agentic_workflows)
 (MIT licence) runs the same hydrological model task through architectures of increasing complexity.
 Use it to *see* the orchestration patterns from {doc}`orchestration` work and compare their cost and
-behaviour. All exercises share one code base, a Streamlit app and a notebook.
+behaviour. All exercises share one code base, a Streamlit app and a notebook. Diagrams of each
+architecture are in its
+[docs/figures](https://github.com/Deltares-research/LLMs-Agentic-Workflows-in-Hydrology-Training/tree/main/exercises/03_agentic_workflows/docs/figures)
+folder; the skill's draw.io patterns ({doc}`architecture_diagrams`) use the same legend. The course
+compares architectures on LLM calls, tokens, time, cost, quality and guarantees, the same columns as
+the option comparison in {doc}`evaluation`.
 
 ```{important}
 These exercises show **orchestration only**. They use a training setup: one domain model, a

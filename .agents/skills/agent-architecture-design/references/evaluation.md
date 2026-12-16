@@ -36,6 +36,21 @@ Start with 10–30 cases; grow it with every real failure.
 Tag every claim in the decision record: *observed* (measured), *reported* (someone's experience),
 *assumption* (not yet tested).
 
+## Comparing options
+Use one table for all options, with the simplest option as the baseline. Estimate orders of magnitude
+in stage E; measure the same columns in the prototype on the same eval tasks.
+
+| Option | LLM calls | Tool calls / model runs | Tokens (in / out / cache) | Time (LLM / tools / other) | Cost per task | Quality (domain judge, 1–5) | Guarantees |
+|---|---|---|---|---|---|---|---|
+| Baseline (simplest) | | | | | | | |
+| Option 2 | | | | | | | |
+
+- Run each task several times: variation between runs of the same task is part of the result,
+  especially for agents and harnesses.
+- Quality is judged by a domain expert, not by the token count. Tokens, time and cost come from logs.
+- "Guarantees" lists what is enforced by structure (fixed order, approval, allow-list, audit trail),
+  not by the model.
+
 ## When results miss the criteria
 Diagnose which perspective failed (see SKILL.md, "Loop after prototyping") and change that, then
 re-run the relevant part of the eval set. Don't add agents by default.

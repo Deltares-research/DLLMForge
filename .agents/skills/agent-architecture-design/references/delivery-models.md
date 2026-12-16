@@ -1,7 +1,12 @@
 # Delivery models: is an agent needed, and what do we ship? (stage C)
 
-Decide this before choosing orchestration patterns. The question is not "which agent?" but "what is
-the smallest thing we can ship that makes the users' tasks better, within the constraints?"
+**Delivery model** = what we ship to users and whether it contains an agent at all. It is *not* the
+choice of LLM. Explain it in these words when you first ask about it.
+
+Decide this before choosing orchestration patterns, and only after the user has confirmed the step
+table (SKILL.md, "Steps and freedom"): the levels chosen per step largely decide the delivery model.
+The question is not "which agent?" but "what is the smallest thing we can ship that makes the users'
+tasks better, within the constraints?"
 
 ## Options
 

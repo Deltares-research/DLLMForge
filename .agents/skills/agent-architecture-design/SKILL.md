@@ -41,8 +41,8 @@ teams learned to ask, in a useful order, and making trade-offs explicit.
 
 ### 1. Set up
 - Ask which depth the user needs:
-  - **Scoping** (project lead / product manager, or an early idea): stages A–C, ending with a
-    go / no-go / investigate recommendation and a short record.
+  - **Scoping** (project lead / product manager, or an early idea): stages A–C with the step table,
+    ending with 2–3 options, a go / no-go / investigate recommendation and a short record.
   - **Full design** (developer, or after scoping): all stages.
 - Ask where to write the record. Default: `docs/architecture/agent-architecture-decision.md` in the
   user's repository. Start from `assets/decision-record-template.md`. If a record already exists, read
@@ -59,16 +59,46 @@ so. Load a reference only when you reach its stage.
 |---|---|---|
 | A. Work and users | Users; 3–5 representative tasks; inputs/outputs; today's baseline; where users already work; what they can check; who accepts results; what success and evidence look like | `references/interaction.md` (Users) |
 | B. Constraints and authority | Approved tools/models; where data may be processed; client data; operational setting; budget, latency, scale, lifetime; authority level per task (advise / draft / apply / operate) | `references/constraints.md` |
-| C. Delivery model | Is an agent needed? No LLM at runtime; fixed workflow with bounded LLM calls; capabilities for an existing agent; agent embedded in an existing app; agent product / custom app | `references/delivery-models.md` |
+| Steps and freedom (after A–B) | Split each task into steps; per step ask how open-ended it is and propose a level (code / plain LLM call / agent with tools / agent harness / human). **The user confirms the table before any option is proposed.** See "Steps and freedom" below. Present it as one table with pre-filled answers; that counts as one question round | `references/orchestration.md` ("How much freedom per step") |
+| C. Delivery model | What we ship to users and whether it contains an agent at all (not which LLM). No LLM at runtime; fixed workflow with bounded LLM calls; capabilities for an existing agent; agent embedded in an existing app; agent product / custom app. Follows from the confirmed step table. If any step is "agent" or "harness": which runtime (harness SDK, framework, own loop, or composed) | `references/delivery-models.md`; `references/orchestration.md` ("Runtime"); `references/implementations.md` when products are named |
 | D. Domain capabilities | Per task: know → inspect → act → verify; sources, exact structures, typed tools, validators, gaps; tool contract; maintained assets and owners | `references/domain-capabilities.md` |
-| E. Candidates | 2–3 complete candidates (domain + interaction + orchestration + execution & governance). Always include the simplest feasible one and, if feasible, a "capabilities for an existing agent" option | `references/orchestration.md`, `references/interaction.md`, `references/execution-governance.md` |
+| E. Candidates | 2–3 complete candidates (domain + interaction + orchestration + execution & governance), each with a draw.io diagram and the comparison table. Always include the simplest feasible one and, if feasible, a "capabilities for an existing agent" option | `references/orchestration.md`, `references/interaction.md`, `references/execution-governance.md`, `references/architecture-diagrams.md`, `references/evaluation.md` ("Comparing options") |
 | F. Evaluation plan | Acceptance criteria; eval set (representative, ambiguous, failure, domain-trap cases); who judges domain correctness | `references/evaluation.md` |
-| G. Decision | Drop candidates that break hard constraints; choose the lowest-TCO candidate likely to meet the criteria; record rejected alternatives, assumptions, risks, owner, revisit triggers | `references/implementations.md` only if a stack must be named |
+| G. Decision | Drop candidates that break hard constraints; recommend the lowest-TCO candidate likely to meet the criteria; **the user chooses**; record rejected alternatives, assumptions, risks, owner, revisit triggers | `references/implementations.md` if a stack must be named |
 
-Scoping ends after C with: recommendation, delivery model, deciding constraints, the main assets someone
-would have to maintain (skills, templates, tool wrappers, reference scripts, validators) with a likely
-owner, open questions, and who should run the full design. Keep a scoping record short (about 1,200
-words): fill sections A–C only and leave D–G out rather than writing placeholders.
+### Steps and freedom (after A–B, before C; both depths)
+Don't infer how open-ended the work is from documents alone; this is where a wrong first proposal
+usually comes from.
+1. Split each representative task into its steps, pre-filled from the user's documents.
+2. Per step, ask (offer likely answers):
+   - Can a function with parameters cover every variant, or are there too many to write in advance?
+   - Does the next step depend on what this one finds?
+   - What should happen when it finds nothing or fails (stop, widen, try another way, ask)?
+   - Does it need new code written and run at runtime?
+   - Which guarantee does it need: fixed order, approval, audit trail, cost cap, testable in isolation?
+3. Propose a level per step: **code** · **plain LLM call** · **agent with tools** · **agent harness**
+   · **human**. Use a harness only when the step is open-ended and hard enough to need its freedom
+   (see `references/orchestration.md`).
+4. Show the table and ask the user to confirm or correct it. Only then propose delivery model and options.
+
+### Options, then the user chooses (both depths)
+End scoping after C, and full design at G, with **2–3 options** in one table: what it is, pros, cons,
+guarantees, rough calls/cost/time, maintenance. Always include the simplest feasible option. Mark one
+as recommended and say what would change the recommendation. Ask the user to choose before writing it
+as the decision. In full design the options are the stage E candidates, each with a diagram.
+
+Scoping ends with: the confirmed step table, the options table and the user's choice, deciding
+constraints, the main assets someone would have to maintain (skills, templates, tool wrappers,
+reference scripts, validators) with a likely owner, open questions, and who should run the full
+design. A scoping session takes one extra question round for the step table. Keep the rest of a
+scoping record short (about 1,200 words, not counting the two tables): fill sections A–C only and
+leave D–G out rather than writing placeholders. Add a diagram per option.
+
+### Diagrams
+Draw each option as a draw.io file using `assets/diagram-template.drawio`, the pattern pages in
+`assets/diagram-patterns.drawio` and the rules in `references/architecture-diagrams.md`. Save to
+`docs/architecture/diagrams/<option>.drawio` next to the record, link it from the record, add a one-line
+text flow as fallback, and run `scripts/check_drawio.py` on the file.
 
 ### 3. Loop after prototyping
 When the user returns with prototype or evaluation results that miss the criteria, diagnose *which
@@ -87,7 +117,9 @@ a relevant one and mention it when it illustrates a trade-off the user faces ("a
 constraint found ..."). Never copy a case's architecture as the answer.
 
 ## Avoid
-- Recommending a pattern, framework or vendor before stages A–C are answered.
+- Recommending a pattern, framework or vendor before stages A–C and the step table are answered.
+- Proposing an agent harness as the default. A harness (whole system or one step) needs a named reason:
+  the step is open-ended and hard enough that typed tools and a plain agent loop aren't enough.
 - Presenting a single candidate, or only multi-agent candidates.
 - Treating skills, MCP or human-in-the-loop as architectures; they are mechanisms within one.
 - Treating a prompt instruction as a safety control.
@@ -97,7 +129,13 @@ constraint found ..."). Never copy a case's architecture as the answer.
   in the chat reply and the rest in the record's open questions.
 - Internal labels such as "model 2" or "option 4". Name delivery models and stages in words
   ("fixed workflow with bounded LLM calls"), so the record is readable without the references.
+  When you first ask about the delivery model, explain it: "what we ship to users and whether it
+  contains an agent at all, not which LLM".
+- Dropping something the user or their documents named (a capability such as web search, a tool, a
+  design idea) without saying so. Keep it, or list it under "Rejected" with the reason.
+- Choosing for the user. Recommend, then let them choose.
 
 ## Output
-The decision record. At the end, summarise in chat (about 250 words): chosen candidate, the 2–3
+The decision record plus one draw.io diagram per option. At the end, summarise in chat (about 250
+words, plus the options table): the options and your recommendation (or the user's choice), the 2–3
 deciding factors, top risks, what to prototype and evaluate first, and the revisit triggers.
