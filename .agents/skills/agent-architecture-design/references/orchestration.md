@@ -95,7 +95,7 @@ Decide per step (the step table in SKILL.md), not for the whole system:
 |---|---|---|---|
 | Code | can be fully written in advance | exact, testable, cheap | rigid |
 | Plain LLM call | is a bounded transformation (extract, classify, phrase) with checkable output | cheap, predictable cost | no adaptation |
-| Agent with tools | needs several tool calls whose order depends on results; tools can cover all actions | adapts within your tools | variable calls and cost |
+| Agent with tools | needs several tool calls whose order depends on results; tools can cover all actions | adapts within your tools | variable calls and cost; can only call the tools as written, not adapt them |
 | Agent harness | is open-ended and hard: steps not known in advance, new code must be written and run, a file workspace and long context to manage, many skills/tools | most freedom; loop, context management, skills, permissions and hooks come packaged | least predictable time and cost; needs a sandbox when it writes code; vendor/model dependence |
 | Human | needs judgement, accountability or approval | authority | latency, effort |
 
@@ -105,6 +105,40 @@ plain LLM call for anything simple.** Don't put a harness everywhere: it loops a
 **A harness is not a default.** Use one, as the whole system or as one step in a workflow, only when the
 step table shows open-ended, hard steps that typed tools plus a plain agent loop can't cover. Name that
 reason in the record.
+
+**Nor is a typed-tools agent a safe default for open-ended steps.** If a step's variants can't be
+written in advance and the available functions must be adapted per case, an agent that can only call
+typed functions is too weak: it can choose which function to call, not change what the function does.
+That step needs the ability to write and run code.
+
+**Agent with tools plus a sandboxed code tool.** A cheaper alternative to a harness for such a step:
+the same agent loop with one extra tool that runs code in a sandbox over a prepared workspace (e.g.
+`run_python`). It can adapt verified functions and make ad-hoc plots. A harness adds skills, context
+management, hooks and permissions on top. Choose the code tool when the step is small and the budget is
+tight; choose the harness when the step needs skills, long context or many tools. Either way, the
+sandbox rules in `execution-governance.md` ("When the agent writes and runs code") apply.
+
+### Spread the options
+When some steps need an agent or a harness, the 2–3 options should cover the range rather than three
+variations of one point:
+- **Deterministic baseline:** fixed workflow with bounded LLM calls; the open-ended step is left out or
+  replaced by a fixed analysis.
+- **In-between:** the same fixed workflow, with an agent or harness node only for the open-ended steps.
+  The core evidence still comes from verified code; switching the node off gives the baseline, so A/B
+  comparison is free.
+- **Autonomous:** a harness runs the whole task, with the workflow and verified functions embedded.
+  Least predictable, but tests how much the agent can do on its own.
+If a step needs a harness, offer the in-between and the autonomous option together; they answer
+different questions. Recommend one.
+
+### Ways to embed a workflow and functions in a harness
+Where the harness runs the whole task (or a large part), state how the fixed parts are given to it;
+these are variants worth comparing in a prototype:
+- the workflow as a skill, or as a script the agent runs first;
+- verified functions as typed tools (function tools or MCP);
+- verified functions as a library the agent imports in its sandbox, and may adapt.
+Typed tools keep enforcement in the tool (e.g. an injected cutoff); a library gives more freedom and
+moves enforcement to the sandbox.
 
 ### What a harness provides around the loop
 Planning (todo list), context management (compaction), skills loaded on demand, subagents, permissions

@@ -25,6 +25,20 @@ infrastructure, what is **advisory** (prompts, instructions), and what needs **h
 - Treat external content (web pages, papers, user files) as data, never as instructions
   (prompt-injection risk).
 
+### When the agent writes and runs code
+Moving a step from typed tools to generated code (a harness, or a sandboxed code tool) moves the
+guarantees too:
+- **Enforcement moves from the tool to the sandbox.** A typed tool can inject a rule (e.g. a data
+  cutoff date, read-only access). Generated code can't be trusted to follow it, so the sandbox must
+  make violations impossible: only pre-sliced or allowed data in the workspace, no network, no
+  credentials, a call/time budget via hooks or limits.
+- **Checks prove less.** A citation check confirms that a number appears in the evidence, not that the
+  generated code computed it correctly. Mark findings from generated code as *exploratory*, keep the
+  scripts with the trace, show them next to the findings, and re-run them deterministically or have
+  them reviewed before trusting them.
+- **Keep the verified path separate.** Where possible, let verified code produce the core evidence and
+  the generated code only extend it, so the output still has a trusted baseline.
+
 ### Autonomy and approvals
 - Approval policy per side-effect level (see `constraints.md`): advise / draft / apply / operate.
 - User-selectable autonomy levels; safe default for new users.
@@ -62,6 +76,8 @@ an experiment.
 ### Security checklist
 - Prompt injection via chat or documents
 - Uncontrolled code execution
+- Generated code that bypasses rules typed tools enforced (data cutoff, allowed data, network)
+- Numbers from generated code presented as verified
 - Data leaving the allowed boundary (model provider, logs, telemetry)
 - Unintended changes to files or models
 - Credentials in prompts, logs or repositories

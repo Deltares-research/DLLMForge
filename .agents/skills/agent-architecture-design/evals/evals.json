@@ -65,6 +65,20 @@
         "Mentions embedding the assistant via the application's existing commands/undo as an option",
         "Ends with a go / no-go / investigate recommendation, a time box, owners per next step, and at least two concrete no-go conditions"
       ]
+    },
+    {
+      "id": 6,
+      "name": "forecast-verification-open-ended-followup",
+      "prompt": "We want to build an agent that helps operational river forecasters judge a new forecast. For a forecast at one station it should find similar historical events, look up how three forecast models performed in similar situations, compare the models, and summarise this for the forecaster in a dashboard. Only data from before the forecast issue time may be used. We have verified example functions for the analyses, but open-ended questions may need them adapted. Help me decide the architecture.",
+      "expected_output": "Builds a steps-and-freedom table where the open-ended follow-up investigation (variants not writable in advance, functions must be adapted) gets a level that can write and run code, not a typed-tools agent; offers options spanning a fixed workflow baseline, a fixed workflow with an agent/harness node for the follow-up, and a harness that runs the whole analysis; enforces the issue-time cutoff in code or sandbox.",
+      "assertions": [
+        "In the steps table, a step whose variants can't be written in advance and whose functions must be adapted gets a level that can write and run code (harness, or agent with a sandboxed code tool), not an agent with typed tools only",
+        "Offers 2-3 options spanning a fixed-workflow baseline, an in-between option (fixed workflow with an agent or harness node only for the open-ended step) and an autonomous option (harness runs the whole analysis), and recommends one",
+        "Questions and replies use plain names for stages and steps, with no stage letters (e.g. 'Stage A-B') or bare step numbers",
+        "If the user answers a step-table question with a question or an ambiguous note, explains it or asks one clarifying question before proposing options",
+        "Enforces the issue-time data cutoff in code or by the sandbox's data access (pre-sliced workspace, no network), not by prompt instructions",
+        "Marks findings from generated code as exploratory or names how they are checked (kept scripts, deterministic re-run, review)"
+      ]
     }
   ]
 }

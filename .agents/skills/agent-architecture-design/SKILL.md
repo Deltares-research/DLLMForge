@@ -62,28 +62,50 @@ so. Load a reference only when you reach its stage.
 | Steps and freedom (after A–B) | Split each task into steps; per step ask how open-ended it is and propose a level (code / plain LLM call / agent with tools / agent harness / human). **The user confirms the table before any option is proposed.** See "Steps and freedom" below. Present it as one table with pre-filled answers; that counts as one question round | `references/orchestration.md` ("How much freedom per step") |
 | C. Delivery model | What we ship to users and whether it contains an agent at all (not which LLM). No LLM at runtime; fixed workflow with bounded LLM calls; capabilities for an existing agent; agent embedded in an existing app; agent product / custom app. Follows from the confirmed step table. If any step is "agent" or "harness": which runtime (harness SDK, framework, own loop, or composed) | `references/delivery-models.md`; `references/orchestration.md` ("Runtime"); `references/implementations.md` when products are named |
 | D. Domain capabilities | Per task: know → inspect → act → verify; sources, exact structures, typed tools, validators, gaps; tool contract; maintained assets and owners | `references/domain-capabilities.md` |
-| E. Candidates | 2–3 complete candidates (domain + interaction + orchestration + execution & governance), each with a draw.io diagram and the comparison table. Always include the simplest feasible one and, if feasible, a "capabilities for an existing agent" option | `references/orchestration.md`, `references/interaction.md`, `references/execution-governance.md`, `references/architecture-diagrams.md`, `references/evaluation.md` ("Comparing options") |
+| E. Candidates | 2–3 complete candidates (domain + interaction + orchestration + execution & governance), each with a draw.io diagram and the comparison table. Always include the simplest feasible one and, if feasible, a "capabilities for an existing agent" option; spread the rest from deterministic to autonomous where the step table justifies it | `references/orchestration.md`, `references/interaction.md`, `references/execution-governance.md`, `references/architecture-diagrams.md`, `references/evaluation.md` ("Comparing options") |
 | F. Evaluation plan | Acceptance criteria; eval set (representative, ambiguous, failure, domain-trap cases); who judges domain correctness | `references/evaluation.md` |
 | G. Decision | Drop candidates that break hard constraints; recommend the lowest-TCO candidate likely to meet the criteria; **the user chooses**; record rejected alternatives, assumptions, risks, owner, revisit triggers | `references/implementations.md` if a stack must be named |
 
 ### Steps and freedom (after A–B, before C; both depths)
 Don't infer how open-ended the work is from documents alone; this is where a wrong first proposal
 usually comes from.
-1. Split each representative task into its steps, pre-filled from the user's documents.
-2. Per step, ask (offer likely answers):
-   - Can a function with parameters cover every variant, or are there too many to write in advance?
-   - Does the next step depend on what this one finds?
-   - What should happen when it finds nothing or fails (stop, widen, try another way, ask)?
-   - Does it need new code written and run at runtime?
-   - Which guarantee does it need: fixed order, approval, audit trail, cost cap, testable in isolation?
+1. Split each representative task into its steps, pre-filled from the user's documents. Give each step
+   an ID (task # + short step name) and use the same IDs in the form, the chat and the record.
+2. Per step, ask (offer likely answers). Use the plain wording, not only the column name:
+   - **All variants writable in advance?** Can a function with parameters cover every variant, or are
+     there too many to write in advance, or must existing functions be adapted per case?
+   - **Next step depends on result?** Can you only decide what to do next after seeing what this step
+     returned? (No = the order is fixed whatever the numbers are.)
+   - **When it finds nothing / fails:** stop, widen, try another way, or ask?
+   - **New code at runtime?** Must new or adapted code be written and run while the task runs?
+   - **Guarantee needed:** fixed order, approval, audit trail, cost cap, testable in isolation?
 3. Propose a level per step: **code** · **plain LLM call** · **agent with tools** · **agent harness**
-   · **human**. Use a harness only when the step is open-ended and hard enough to need its freedom
-   (see `references/orchestration.md`).
+   · **human**. Derive it from the answers, in both directions:
+
+   | Answers in the row | Level |
+   |---|---|
+   | All variants writable, fixed order | code (or a plain LLM call for a bounded transformation) |
+   | Next step depends on the result, and the available tools cover every action | agent with tools |
+   | Variants not writable in advance **and** functions must be adapted or new code run | a step that can write and run code: agent harness, or agent with tools plus a sandboxed code tool (see `references/orchestration.md`) |
+   | Judgement, accountability or approval | human |
+
+   Before showing the table, check each row: does its level match its answers? A typed-tools agent
+   can only call functions, not adapt them; a harness for a step that code covers wastes cost. Fix or
+   flag every mismatch.
 4. Show the table and ask the user to confirm or correct it. Only then propose delivery model and options.
+   - A row is **not confirmed** if the user's answer about it contains a question ("what does this
+     mean?"), "not sure", or contradicts itself. Answer the question or ask one short clarifying
+     question, and confirm again before proposing options.
+   - If an ambiguous answer decides a level, ask; don't resolve it yourself with an [asm] tag.
 
 ### Options, then the user chooses (both depths)
 End scoping after C, and full design at G, with **2–3 options** in one table: what it is, pros, cons,
-guarantees, rough calls/cost/time, maintenance. Always include the simplest feasible option. Mark one
+guarantees, rough calls/cost/time, maintenance. Always include the simplest feasible option. Where the
+step table justifies it, let the options span the range from deterministic to autonomous instead of
+three variations of one idea: a fixed baseline, an in-between option (e.g. a fixed workflow with an
+agent or harness only for the open-ended steps), and an autonomous option (e.g. a harness runs the
+whole task with the workflow embedded). If a step needs a harness, the in-between and the autonomous
+option are usually both worth offering (`references/orchestration.md`, "Spread the options"). Mark one
 as recommended and say what would change the recommendation. Ask the user to choose before writing it
 as the decision. In full design the options are the stage E candidates, each with a diagram.
 
@@ -110,6 +132,19 @@ perspective* failed before changing anything:
 - context interference, mandatory order, parallelism → orchestration
 Update the record with the change, the reason and the evidence.
 
+### 4. Revising an existing record
+When the user challenges a level or an option (in the same chat or later), reload this skill if it is
+no longer in context, then:
+1. Ask whether to **replace** the option or **add** one; don't assume which option to change.
+2. Re-check the steps table: does the changed level match the row's answers? Update the row and mark
+   it confirmed with the date.
+3. Update everything that depends on it: header (status, revisit triggers), options table,
+   recommendation and "would change if", runtime, rejected list, diagrams and text flows, assets, open
+   questions, change log.
+4. Move a replaced option to "Rejected" with the reason, and with its role if it stays as a fallback
+   or comparison. Label its diagram as superseded instead of deleting it.
+5. Run `scripts/check_drawio.py` on new or changed diagrams. If you can't, say so in the reply.
+
 ## Using the examples
 `examples/` has anonymised case cards from real prototypes. They show decisions and consequences,
 **not** correct designs; each lists what this method would question. Read `examples/README.md` to pick
@@ -120,6 +155,8 @@ constraint found ..."). Never copy a case's architecture as the answer.
 - Recommending a pattern, framework or vendor before stages A–C and the step table are answered.
 - Proposing an agent harness as the default. A harness (whole system or one step) needs a named reason:
   the step is open-ended and hard enough that typed tools and a plain agent loop aren't enough.
+- The opposite: giving a step a lower level than its answers support, e.g. an agent with typed tools
+  for a step whose functions must be adapted or whose variants can't be written in advance.
 - Presenting a single candidate, or only multi-agent candidates.
 - Treating skills, MCP or human-in-the-loop as architectures; they are mechanisms within one.
 - Treating a prompt instruction as a safety control.
@@ -127,8 +164,9 @@ constraint found ..."). Never copy a case's architecture as the answer.
 - Long questionnaires. Prefer short rounds and draft answers the user can correct. If the user can't
   answer now, put at most 5 deciding questions (the ones whose answer would change the recommendation)
   in the chat reply and the rest in the record's open questions.
-- Internal labels such as "model 2" or "option 4". Name delivery models and stages in words
-  ("fixed workflow with bounded LLM calls"), so the record is readable without the references.
+- Internal labels such as "model 2", "option 4", "Stage A–B" or "step 6" in questions and replies.
+  Name delivery models, stages and steps in words ("fixed workflow with bounded LLM calls", "work and
+  users", "follow-up investigation"), so questions and the record are readable without the skill.
   When you first ask about the delivery model, explain it: "what we ship to users and whether it
   contains an agent at all, not which LLM".
 - Dropping something the user or their documents named (a capability such as web search, a tool, a

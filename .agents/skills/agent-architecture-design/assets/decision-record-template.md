@@ -37,6 +37,18 @@ organisational fact still to confirm.
 
 ## Steps and freedom (confirmed by the user before options)
 
+Columns, in plain words:
+- **Step:** task # + short step name; use the same IDs in the chat and the record.
+- **All variants writable in advance?** Can a function with parameters cover every case, or must
+  functions be adapted per case?
+- **Next step depends on result?** Can you only decide what to do next after seeing this step's
+  output? (No = fixed order.)
+- **When it finds nothing / fails:** stop, widen, try another way, or ask.
+- **New code at runtime?** Must new or adapted code be written and run while the task runs?
+- **Guarantee needed:** fixed order, approval, audit trail, cost cap, testable in isolation.
+- **Level:** follows from the answers. Not writable in advance + adapted code → a step that can write
+  and run code, not a typed-tools agent.
+
 | Task # | Step | All variants writable in advance? | Next step depends on result? | When it finds nothing / fails | New code at runtime? | Guarantee needed | Level (code / plain LLM / agent with tools / harness / human) | Confirmed |
 |---|---|---|---|---|---|---|---|---|
 
@@ -49,6 +61,7 @@ organisational fact still to confirm.
 |---|---|---|---|---|---|---|
 | 1 (simplest) | | | | | | |
 | 2 | | | | | | |
+| 3 (if justified: most autonomous) | | | | | | |
 
 - **Recommended:** … — **would change if:** …
 - **User's choice:**
